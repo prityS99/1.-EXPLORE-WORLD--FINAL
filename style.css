@@ -1,0 +1,1297 @@
+body {
+    font-family: 'Georgia', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+a {
+    display: block;
+}
+
+.container {
+    position: relative;
+    max-width: fit-content;
+}
+
+/* ---- NAVBAR SECTION ----*/
+header {
+    background: black;
+    color: #222;
+    padding: 10px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    padding: 10px 0;
+}
+
+.logo-text span {
+    font-size: 20px;
+    font-weight: bold;
+    font-family: 'Georgia', sans-serif;
+    transition: color 0.3s ease;
+}
+
+.logo-text span {
+    color: #074b15;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 10px;
+}
+
+.nav-links li {
+    position: relative;
+}
+
+.nav-links li a {
+    /* color: rgb(125, 25, 25); */
+    color: #03111b;
+    text-decoration: none;
+    padding: 8px 15px;
+    transition: color 0.3s;
+    text-transform: uppercase;
+    font-family: 'Cambria', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.nav-links a:hover {
+    color: rgb(197, 69, 75);
+}
+
+/* ---- COLOUR CHANGE OF HEADER  ---- */
+header {
+    background: transparent;
+}
+
+/* ---- BACKGROUND TURNS WHITE ---- */
+header.scrolled {
+    background: white;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 14px 0;
+
+}
+
+/* ---- NAVBAR TEXT COLOR ---- */
+header.scrolled .nav-links a,
+header.scrolled .logo-text span,
+header.scrolled .menu-icon {
+    color: #0e4262;
+    font-size: 15px;
+}
+
+header.scrolled .logo-text span {
+    font-size: 20px;
+}
+
+header.scrolled .dropdown-menu {
+    top: 30px;
+    background: white;
+}
+
+/* header.scrolled .menu-icon {
+    color: #561f0a;
+}
+
+.nav-links a,
+.logo-text span,
+.menu-icon {
+    color: rgb(93, 29, 29);
+    transition: color 0.3s ease;
+} */
+
+/* ---- DROPDOWN MENU ---- */
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 30px;
+    left: 0;
+    background: black;
+    list-style: none;
+    width: 100%;
+    min-width: 200px;
+    padding: 10px 0;
+    box-shadow: 0px 8px 10px rgba(28, 27, 27, 0.1);
+    border-radius: 5px;
+}
+
+.dropdown-menu li {
+    padding: 8px 10px;
+}
+
+.dropdown-menu li a {
+    color: rgb(232, 218, 218);
+    text-decoration: none;
+    display: block;
+}
+
+.dropdown-menu li a:hover {
+    background: #ffcc00;
+    color: #222;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+.menu-icon {
+    font-size: 24px;
+    color: rgb(45, 42, 42);
+    cursor: pointer;
+    display: none;
+}
+
+/* ---- RESPONSIVE DESIGN ----*/
+
+@media (max-width: 1024px) {}
+
+@media (max-width: 991px) {
+    .menu-icon {
+        display: block;
+        color: #1f1c1c;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: white;
+        width: 100%;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        border-radius: 5px;
+        padding: 10px 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        text-align: center;
+        padding: 10px;
+    }
+
+    .dropdown-menu {
+        position: relative;
+        box-shadow: none;
+        width: 100%;
+    }
+}
+
+
+@media (max-width: 480px) {}
+
+@media (max-width: 320px) {
+    .navbar {
+        padding: 5px 10px;
+    }
+
+    .logo-text span {
+        font-size: 18px;
+    }
+
+    .menu-icon {
+        font-size: 20px;
+    }
+
+    .nav-links {
+        width: 100%;
+        top: 50px;
+        padding: 5px 0;
+    }
+
+    .nav-links li {
+        padding: 8px;
+    }
+
+    .nav-links li a {
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+
+    .dropdown-menu {
+        width: 100%;
+    }
+
+    header.scrolled {
+        padding: 10px 0;
+    }
+
+    header.scrolled .logo-text span {
+        font-size: 18px;
+    }
+
+    .dropdown-menu li {
+        padding: 6px;
+    }
+
+    .dropdown-menu li a {
+        font-size: 12px;
+    }
+}
+
+/* ---- BANNER SECTION ---- */
+
+.banner {
+    position: relative;
+    width: 100%;
+    height: 90vh;
+    background: url("IMG/banner.jpg") center/cover no-repeat fixed;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    padding: 100px 0;
+}
+
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.column {
+    flex: 1;
+    padding: 20px;
+}
+
+/* ---- LEFT COLUMN ---- */
+
+.text-content h1 {
+    font-size: 42px;
+    color: white;
+    font-weight: bold;
+}
+
+.text-content h1 span {
+    color: #ffcc00;
+}
+
+.text-content p span {
+    font-size: 18px;
+    color: white;
+    margin: 10px 0 20px;
+}
+
+/* .btn {
+    display: inline-block;
+    background: #ffcc00;
+    color: black;
+    padding: 10px 12px;
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s ease, transform 0.2s;
+}
+
+
+/* ---- RIGHT COLUMN ---- */
+.image-content img {
+    width: 100%;
+    max-width: 500px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* ---- RESPONSIVE DESIGN ---- */
+
+@media (max-width: 991px) {
+    .row {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .text-content h1 {
+        font-size: 36px;
+        color: #561f0a;
+    }
+
+    .text-content p span {
+        font-size: 16px;
+        color: #7f2405;
+    }
+
+    .image-content img {
+        max-width: 80%;
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .buton {
+        font-size: 20px;
+        padding: 14px 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .text-content h1 {
+        font-size: 28px;
+    }
+
+    .text-content p {
+        font-size: 14px;
+    }
+
+    .button {
+        font-size: 18px;
+        padding: 10px 12px;
+    }
+}
+
+/* ---- ABOUT US ---- */
+
+.about-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.about-content {
+    flex: 1;
+    max-width: 600px;
+    padding: 20px;
+}
+
+.about-content h3 {
+    font-size: 2rem;
+    color: #0e4262;
+    margin-bottom: 10px;
+    text-decoration: underline;
+}
+
+.about-content p {
+    font-size: 1rem;
+    color: black;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.about-image {
+    flex: 1;
+    max-width: 500px;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 2.9s ease-out, transform 0.3s ease-out;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.about-image.show {
+    opacity: 1;
+    transform: translateY(1);
+}
+
+/* ---- RESPONSIVE DESIGN ---- */
+@media (max-width: 768px) {
+    .about-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-content {
+        max-width: 100%;
+    }
+}
+
+
+/* ---- POPULAR DESTINATION SECTION ----*/
+
+
+.destinations {
+    background: beige;
+    padding: 50px 0;
+    text-align: center;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.col {
+    flex: 1;
+    max-width: 100%;
+    height: auto;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    padding: 15px;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+/* .col:hover {
+    transform: scale(1.05);
+} */
+
+.col img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.col img:hover {
+    transform: scale(1.05);
+}
+
+.col h3 {
+    margin-top: 10px;
+    color: #0e4262;
+
+}
+
+h4 {
+    color: #0e4262;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.col p {
+    font-size: 15px;
+    font-weight: 600;
+    color: #931818;
+}
+
+.button {
+    display: inline-block;
+    background: #ffcc00;
+    color: black;
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s ease
+}
+
+.button:hover {
+    background: #8e3f18;
+    color: #fdfafa;
+}
+
+/* ANIMATION */
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---- RESPONSIVE DESIGN ---- */
+
+@media (max-width: 1024px) {
+    .row {
+        justify-content: space-around;
+    }
+}
+
+@media (max-width: 768px) {
+    .row {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .col {
+        width: 90%;
+        max-width: 400px;
+    }
+}
+
+
+@media (max-width: 380px) {
+    .destinations h4 {
+        font-size: 20px;
+    }
+
+    .col {
+        max-width: 100%;
+        padding: 2px 0;
+    }
+
+    .col img {
+        max-width: 100%;
+        border-radius: 2px;
+    }
+
+    .col h3 {
+        font-size: 10px;
+
+    }
+
+    .col p {
+        font-size: 12px;
+    }
+
+    .button {
+        font-size: 8px;
+        padding: 2px;
+    }
+}
+
+
+/* ---- TOUR PLAN SECTION ---- */
+
+.tour-plan {
+    padding: 80px 0;
+    background: #f9f9f9;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 36px;
+    margin-bottom: 40px;
+    color: #0e4262;
+}
+
+.tour-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+}
+
+.row.reverse {
+    flex-direction: row-reverse;
+}
+
+.column {
+    flex: 1;
+    padding: 20px;
+}
+
+.image-content img {
+    width: 100%;
+    height: auto;
+    max-width: 500px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.image-content img:hover {
+    transform: scale(1.05);
+}
+
+.text-content h3 {
+    font-size: 28px;
+    color: #0e4262;
+    margin-bottom: 10px;
+}
+
+.text-content p {
+    font-size: 18px;
+    color: #931818;
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: inline-block;
+    background: #ffcc00;
+    color: black;
+    padding: 12px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+.btn:hover {
+    background: #8e3f18;
+}
+
+/* ---- RESPONSIVE DESIGN ---- */
+
+@media (max-width: 768px) {
+    .tour-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .row.reverse {
+        flex-direction: column;
+    }
+
+    .image-content img {
+        max-width: 80%;
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 28px;
+    }
+
+    .tour-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .image-content img {
+        max-width: 90%;
+    }
+
+    .text-content h3 {
+        font-size: 24px;
+    }
+
+    .text-content p {
+        font-size: 16px;
+    }
+
+    .btn {
+        font-size: 16px;
+        padding: 10px 18px;
+    }
+}
+
+/* ---- GALLERY SECTION ---- */
+
+.gallery {
+    padding: 60px 20px;
+    text-align: center;
+    background: #f8f9fa;
+}
+
+
+.gallery-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+
+.gallery-item {
+    width: 100%;
+    max-width: 320px;
+    perspective: 1000px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+}
+
+.gallery-item.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ---- FLIP CARD ---- */
+.gallery-card {
+    width: 100%;
+    height: 250px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+.gallery-card:hover {
+    transform: rotateY(180deg);
+}
+
+.gallery-front,
+.gallery-back {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    backface-visibility: hidden;
+    border-radius: 8px;
+}
+
+.gallery-back h4 {
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.gallery-back p {
+    font-size: 1rem;
+    line-height: 1.5;
+    max-width: 90%;
+}
+
+.gallery-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* ---- BACK SIDE ---- */
+.gallery-back {
+    background: beige;
+    color: rgb(113, 26, 26);
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 5px;
+    transform: rotateY(180deg);
+    border-radius: 8px;
+}
+
+/* ANIMATION EFFECTS */
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    .gallery-back {
+        padding: 2px;
+        max-width: 500px;
+    }
+
+    .gallery-back h4 {
+        font-size: 1.2rem;
+    }
+
+    .gallery-back p {
+        font-size: 0.95rem;
+        max-width: 95%;
+    }
+
+    .button {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 575px) {}
+
+@media (max-width: 480px) {}
+
+
+/* ---- AFFORDABLE HOTEL SECTION ---- */
+
+.hotels-section {
+    padding: 40px 0;
+    text-align: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hotels-flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.hotel-card h3{
+    color: rgb(11, 103, 139);
+}
+
+.section-description{
+    font-size: 20px;
+    font-weight: 800;
+    font-family: 'Georgia', sans-serif;
+
+
+}
+.hotel-card p{
+    color: rgb(73, 16, 16);
+}
+
+.hotel-card {
+    flex: 1 1 250px;
+    max-width: 250px;
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s ease-in-out forwards;
+}
+.hotel-card:nth-child(1) { animation-delay: 1.2s; }
+.hotel-card:nth-child(2) { animation-delay: 1.4s; }
+.hotel-card:nth-child(3) { animation-delay: 1.6s; }
+.hotel-card:nth-child(4) { animation-delay: 1.8s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hotel-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+.book-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 15px;
+    background: #ffcc00;
+    color: black;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+.book-btn:hover {
+    background: #c44127;
+    color: white;
+}
+
+
+/* ---- RESPONSIVE DESIGN ---- */
+
+@media (max-width: 768px) {
+    .hotels-flex {
+        flex-direction: column;
+        align-items: center;
+    }
+    .hotel-card {
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 480px) {
+    .hotel-card {
+        max-width: 100%;
+    }
+
+    .hotel-card img{
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+/* ---- CUSTOMER REVIEWS SECTION ---- */
+
+.reviews {
+    padding: 50px 20px;
+    background: black;
+    text-align: center;
+}
+
+.reviews h2 {
+    margin-top: 10px;
+    margin-bottom: 20px;
+    color: #e6b800;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.review {
+    flex: 1;
+    max-width: 350px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    left: 20px;
+}
+
+.review:hover {
+    transform: scale(1.05);
+}
+
+.review p {
+    font-style: italic;
+    color: #333;
+}
+
+.rating {
+    font-size: 20px;
+    color: #ff9800;
+    margin: 10px 0;
+}
+
+.review h4 {
+    color: #555;
+}
+
+/* ---- RESPONSIVE DESIGN ---- */
+
+@media (max-width: 768px) {
+    .row {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .reviews {
+        padding: 20px 10px;
+    }
+
+    .review {
+        max-width: 100%;
+        padding: 10px;
+        box-shadow: none;
+        border: 2px solid #ddd;
+    }
+
+    .rating {
+        font-size: 18px;
+    }
+
+    .review h4 {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {}
+
+@media (max-width: 290px) {
+    .review {
+        max-width: 100%;
+        padding: 15px;
+    }
+
+    .review p {
+        font-size: 14px;
+    }
+
+    .rating {
+        font-size: 16px;
+    }
+
+    h4 {
+        font-size: 14px;
+    }
+}
+
+/* ---- CONTACT FORM SECTION ----*/
+
+.contact {
+    padding: 50px 20px;
+    background: #f8f9fa;
+    text-align: center;
+}
+
+.contact form {
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+}
+
+.contact p {
+    color: #0e4262;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+
+}
+
+.contact .btn {
+    width: 100%;
+    background: #e6b800;
+    color: black;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.contact .btn:hover {
+    background: #561f0a;
+    color: white;
+}
+
+.contact .btn {
+    transform: scale(0.7);
+}
+
+/* ---- RESPONSIVE DESIGN ---- */
+
+@media (max-width: 991px) {}
+
+@media (max-width: 768px) {
+    .container {
+        max-width: 90%;
+
+    }
+
+    .contact form {
+        margin-left: -20px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    input,
+    textarea {
+        font-size: 14px;
+        padding: 20px;
+    }
+
+    .btn {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 575px) {}
+
+@media (max-width: 480px) {}
+
+
+/* ---- FOOTER SECTION ----*/
+
+.footer {
+    background-color: #000000;
+    color: #e9e5e5;
+    padding: 80px 0;
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+
+.footer-col {
+    /* flex-basis: 25%; */
+    flex: 0 0 16%;
+    margin-bottom: 20px;
+}
+
+
+.footer-col div {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #eada28;
+    text-transform: capitalize;
+}
+
+.footer-col .para {
+    color: white;
+}
+
+.footer-col .link {
+    /* margin-right: 10px; */
+    color: #6f6b6b;
+    font-size: 16px;
+}
+
+.link a {
+    color: white;
+    /* line-height: 35px; */
+}
+
+.link a:hover {
+    color: #ffff00;
+}
+
+.footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
+.footer-col ul li a {
+    color: white;
+    text-decoration: none;
+}
+
+.footer-links {
+    margin-left: 10px;
+}
+
+.footer-links li a:hover {
+    color: orange;
+}
+
+.social-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 25px;
+}
+
+.social-links li {
+    margin-right: 20px;
+}
+
+
+.social-links li a {
+    color: #6f6b6b;
+    font-size: 16px;
+    border: 2px solid #bab7b7;
+    padding: 10px 12px;
+    border-radius: 100%;
+    line-height: 15px;
+    text-align: center;
+}
+
+.social-links li a:hover {
+    background-color: orange;
+    color: #fff;
+}
+
+.footer-bottom {
+    font-size: 16px;
+    color: rgb(141, 138, 138);
+    padding: 10px 0;
+    text-align: center;
+    clear: both;
+    gap: 10px;
+}
+
+.footer-bottom span {
+    color: white;
+    gap: 20px;
+}
+
+.footer-bottom span a {
+    color: #eada28;
+    margin-top: 12px;
+    text-decoration: none;
+}
+
+.footer-bottom a {
+    margin-top: 15px;
+}
+
+.footer-bottom a:hover {
+    color: #ff523b;
+}
+
+.footer-col a img {
+    width: 200px;
+}
+
+
+/*---- RESPONSIVE DESIGN ----*/
+
+@media (max-width: 991px) {
+    .footer-col {
+        flex-basis: 20%;
+    }
+
+    .footer {
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-col {
+        flex: 1 1 50%;
+    }
+
+    .footer {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-col {
+        flex: 1 1 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer p {
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer p {
+        font-size: 0.75rem;
+    }
+
+}
+
+@media (max-width: 320px) {
+    .footer p {
+        font-size: 0.75rem;
+    }
+
+}
